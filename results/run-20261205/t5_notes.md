@@ -8,7 +8,7 @@ data: `t5_speed.csv`; machine: `t5_env.json`.
 **Limitation.** Shared 2-vCPU KVM cloud VM (Intel Xeon), no control over CPU frequency or
 co-tenants. The values compare libraries on one machine; they are not absolute ML-DSA costs
 and should not be compared with numbers from other hardware. Run-to-run spread of the
-repetition medians: verify ≤ 2.2 % except where a single repetition was disturbed
+repetition medians for ML-DSA-65 (all parameter sets: sign ≤ 15.7 %): verify ≤ 2.2 % except where a single repetition was disturbed
 (jwcrypto repetition 3 was about 45 % slower for ML-DSA-65/87 verify, Node repetition 5 about
 13 % slower; the median of five repetitions is unaffected), sign ≤ 13.4 % (ML-DSA signing
 uses rejection sampling, so individual signing times vary widely and sign p95 is 2–4× the

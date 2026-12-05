@@ -1,6 +1,6 @@
 # Notes on T4 (COSE), run-20261205
 
-Four COSE_Sign1 implementations, three parameter sets, plus 20 COSE-specific negative
+Four COSE_Sign1 implementations, three parameter sets, plus 19 COSE-specific negative
 cases for ML-DSA-65. Overview: `t4_summary.md`; data: `t4_*.csv`.
 
 | Name | What it is | Kind |

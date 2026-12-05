@@ -37,7 +37,7 @@ Every implementation is wrapped by a CLI with the same commands (`keygen`, `sign
 | T1 Key import | each implementation imports the others' public JWK, private JWK (seed) and PEM; RFC 7638 / RFC 9679 thumbprints compared | N×N import matrix |
 | T2 Token interop | each signer writes tokens to a shared vector directory; each verifier checks all of them | N×N×3 verify matrix with failure layer |
 | T3 Negative cases | 31 cases: wrong parameter set, `alg` confusion (ML-DSA ↔ ES256), `alg: none`, tampered / truncated / extended signature, changed payload, non-empty context, duplicate `alg`, unknown `crit`, non-base64url encoding, embedded attacker `jwk`, empty and 1 MiB payloads; pre-RFC and OKP-style keys, AKP key without `alg`, wrong-length keys (at import and at use), expanded and short private keys, mismatched `pub`/`priv`, draft-06 `seed` member (full list in `driver/run_t3.py`) | accept/reject + error taxonomy |
-| T4 COSE | RFC 9964 Appendix A.2 examples; COSE_Key import, private-key reuse and COSE_Sign1 verification across the COSE implementations; 20 COSE negative cases (crit, AAD, tags, duplicate labels, unprotected alg, key encodings) | 4×4×3 matrices + accept/reject table |
+| T4 COSE | RFC 9964 Appendix A.2 examples; COSE_Key import, private-key reuse and COSE_Sign1 verification across the COSE implementations; 19 COSE negative cases (crit, AAD, tags, duplicate labels, unprotected alg, key encodings) | 4×4×3 matrices + accept/reject table |
 | T5 Speed (secondary) | in-process sign/verify per implementation on identical keys and payload; 1,000 warm-up + 1,000 timed ops, 5 repetitions in fresh processes, rotated order; jwx also timed with a pre-exported raw key | median, p95, p99, run-to-run spread; limitation stated |
 
 ## Scope boundaries
