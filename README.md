@@ -48,3 +48,7 @@ examples in `vectors/rfc9964/` were extracted with `driver/extract_rfc9964.py`.
 Every sign/verify line should report `verify=true`. Two results are expected negatives
 (see `docs/libraries.md`): go-cose reports `native: false` for ML-DSA, and Java reports
 `nimbus-native=false`.
+
+## License
+
+The code in this repository is released under the MIT License (see `LICENSE`). The RFC 9964 test vectors in `vectors/rfc9964/` are taken from RFC 9964 and remain under the IETF Trust license that applies to RFC text and code.
