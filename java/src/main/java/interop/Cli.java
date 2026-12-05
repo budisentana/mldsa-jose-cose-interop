@@ -204,9 +204,52 @@ public final class Cli {
             }
             case "thumbprint":
                 return thumbprint(readJson((String) job.get("jwk")));
+            case "bench":
+                return bench(job, alg);
             default:
                 throw new IllegalArgumentException("unknown op " + op);
         }
+    }
+
+    /** Times sign and verify in-process; keys are parsed once, outside the timed loop. */
+    static String bench(Map<String, Object> job, String alg) throws Exception {
+        MLDSAPrivateKeyParameters sk = privateKey(readJson((String) job.get("priv")), alg);
+        MLDSAPublicKeyParameters pk = publicKey(readJson((String) job.get("pub")), alg);
+        byte[] payload = Files.readAllBytes(Path.of((String) job.get("payload")));
+        JWSAlgorithm a = jwsAlg(alg);
+        JWSHeader header = new JWSHeader.Builder(a).type(JOSEObjectType.JWT).build();
+        MLDSAJWSSigner signer = new MLDSAJWSSigner(sk, a);
+        MLDSAJWSVerifier verifier = new MLDSAJWSVerifier(pk, a);
+        int warmup = ((Number) job.get("warmup")).intValue();
+        int n = ((Number) job.get("n")).intValue();
+        String tok = signOnce(header, payload, signer);
+        for (int i = 0; i < warmup; i++) {
+            signOnce(header, payload, signer);
+            verifyOnce(tok, verifier);
+        }
+        long[] sv = new long[n];
+        long[] vv = new long[n];
+        for (int i = 0; i < n; i++) {
+            long t = System.nanoTime();
+            signOnce(header, payload, signer);
+            sv[i] = System.nanoTime() - t;
+        }
+        for (int i = 0; i < n; i++) {
+            long t = System.nanoTime();
+            verifyOnce(tok, verifier);
+            vv[i] = System.nanoTime() - t;
+        }
+        return "{\"sign\":" + Arrays.toString(sv).replace(" ", "") + ",\"verify\":" + Arrays.toString(vv).replace(" ", "") + "}";
+    }
+
+    static String signOnce(JWSHeader header, byte[] payload, JWSSigner signer) throws JOSEException {
+        JWSObject obj = new JWSObject(header, new Payload(payload));
+        obj.sign(signer);
+        return obj.serialize();
+    }
+
+    static void verifyOnce(String tok, JWSVerifier verifier) throws Exception {
+        if (!JWSObject.parse(tok).verify(verifier)) throw new JOSEException("invalid signature");
     }
 
     public static void main(String[] args) throws Exception {

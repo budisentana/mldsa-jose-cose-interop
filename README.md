@@ -31,10 +31,11 @@ BoringSSL, so `cmake` and a C/C++ compiler are needed.
 python3 driver/run_t0_t2.py RUN_NAME    # T0 (RFC 9964 examples), T1, T2
 python/.venv/bin/python driver/run_t3.py RUN_NAME   # T3 negative cases
 python/.venv/bin/python driver/run_t4.py RUN_NAME   # T4 COSE
+python/.venv/bin/python driver/run_t5.py RUN_NAME   # T5 sign/verify latency (secondary)
 ```
 
 Results go to `results/RUN_NAME/`: CSV files per test block, `formats.csv`, `env.json`,
-`summary.md`, `t3_summary.md` and `t4_summary.md`. T3 and T4 artifacts are regenerated from fixed seeds and not
+`summary.md` and `t3_`/`t4_`/`t5_summary.md`. T3–T5 artifacts are regenerated from fixed seeds and not
 kept in git. The harness protocol is described in `docs/cli-protocol.md`; the RFC 9964
 examples in `vectors/rfc9964/` were extracted with `driver/extract_rfc9964.py`.
 

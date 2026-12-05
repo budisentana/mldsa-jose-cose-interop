@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	gojose "github.com/go-jose/go-jose/v4"
 	"github.com/lestrrat-go/jwx/v4/jwa"
@@ -33,6 +34,9 @@ type job struct {
 	Out     string `json:"out"`
 	Token   string `json:"token"`
 	JWK     string `json:"jwk"`
+	Warmup  int    `json:"warmup"`
+	N       int    `json:"n"`
+	RawKey  bool   `json:"raw_key"`
 }
 
 type result struct {
@@ -48,6 +52,8 @@ type impl interface {
 	verify(j job) (string, error)
 	importPub(j job) error
 	thumbprint(j job) (string, error)
+	// prepare parses keys once and returns sign and verify closures for benchmarking.
+	prepare(j job) (func() (string, error), func(string) error, error)
 }
 
 func params(alg string) (mldsa.Parameters, error) {
@@ -177,6 +183,48 @@ func (x jwxImpl) thumbprint(j job) (string, error) {
 	return base64.RawURLEncoding.EncodeToString(t), err
 }
 
+func (x jwxImpl) prepare(j job) (func() (string, error), func(string) error, error) {
+	a, err := x.alg(j.Alg)
+	if err != nil {
+		return nil, nil, err
+	}
+	sk, err := x.parse(j.Priv)
+	if err != nil {
+		return nil, nil, err
+	}
+	pk, err := x.parse(j.Pub)
+	if err != nil {
+		return nil, nil, err
+	}
+	payload, err := os.ReadFile(j.Payload)
+	if err != nil {
+		return nil, nil, err
+	}
+	h := jws.NewHeaders()
+	if err := h.Set("typ", "JWT"); err != nil {
+		return nil, nil, err
+	}
+	// With raw_key, sign with a *mldsa.PrivateKey exported once from the JWK. Signing with a
+	// jwk.Key makes jwx rebuild the key from the seed (and re-check pub) on every call.
+	var signKey any = sk
+	if j.RawKey {
+		raw, err := jwk.Export[*mldsa.PrivateKey](sk)
+		if err != nil {
+			return nil, nil, err
+		}
+		signKey = raw
+	}
+	sign := func() (string, error) {
+		t, err := jws.Sign(payload, jws.WithKey(a, signKey, jws.WithProtectedHeaders(h)))
+		return string(t), err
+	}
+	verify := func(tok string) error {
+		_, err := jws.Verify([]byte(tok), jws.WithKey(a, pk))
+		return err
+	}
+	return sign, verify, nil
+}
+
 // ---- go-jose/go-jose ----
 
 type goJoseImpl struct{}
@@ -278,6 +326,79 @@ func (g goJoseImpl) thumbprint(j job) (string, error) {
 	return base64.RawURLEncoding.EncodeToString(t), err
 }
 
+func (g goJoseImpl) prepare(j job) (func() (string, error), func(string) error, error) {
+	sk, err := g.parse(j.Priv)
+	if err != nil {
+		return nil, nil, err
+	}
+	pk, err := g.parse(j.Pub)
+	if err != nil {
+		return nil, nil, err
+	}
+	payload, err := os.ReadFile(j.Payload)
+	if err != nil {
+		return nil, nil, err
+	}
+	alg := gojose.SignatureAlgorithm(j.Alg)
+	signer, err := gojose.NewSigner(gojose.SigningKey{Algorithm: alg, Key: sk.Key}, (&gojose.SignerOptions{}).WithType("JWT"))
+	if err != nil {
+		return nil, nil, err
+	}
+	sign := func() (string, error) {
+		obj, err := signer.Sign(payload)
+		if err != nil {
+			return "", err
+		}
+		return obj.CompactSerialize()
+	}
+	verify := func(tok string) error {
+		obj, err := gojose.ParseSigned(tok, []gojose.SignatureAlgorithm{alg})
+		if err != nil {
+			return err
+		}
+		_, err = obj.Verify(pk.Key)
+		return err
+	}
+	return sign, verify, nil
+}
+
+// bench times sign and verify in-process; keys are parsed once, outside the timed loop.
+func bench(im impl, j job) (string, error) {
+	sign, verify, err := im.prepare(j)
+	if err != nil {
+		return "", err
+	}
+	tok, err := sign()
+	if err != nil {
+		return "", err
+	}
+	for i := 0; i < j.Warmup; i++ {
+		if _, err := sign(); err != nil {
+			return "", err
+		}
+		if err := verify(tok); err != nil {
+			return "", err
+		}
+	}
+	out := map[string][]int64{"sign": make([]int64, 0, j.N), "verify": make([]int64, 0, j.N)}
+	for i := 0; i < j.N; i++ {
+		t := time.Now()
+		if _, err := sign(); err != nil {
+			return "", err
+		}
+		out["sign"] = append(out["sign"], time.Since(t).Nanoseconds())
+	}
+	for i := 0; i < j.N; i++ {
+		t := time.Now()
+		if err := verify(tok); err != nil {
+			return "", err
+		}
+		out["verify"] = append(out["verify"], time.Since(t).Nanoseconds())
+	}
+	b, err := json.Marshal(out)
+	return string(b), err
+}
+
 // ---- runner ----
 
 func run(im impl, j job) (string, error) {
@@ -292,6 +413,8 @@ func run(im impl, j job) (string, error) {
 		return "", im.importPub(j)
 	case "thumbprint":
 		return im.thumbprint(j)
+	case "bench":
+		return bench(im, j)
 	}
 	return "", fmt.Errorf("unknown op %q", j.Op)
 }

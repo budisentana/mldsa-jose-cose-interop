@@ -34,11 +34,32 @@ async function run(job) {
       if (key.type !== 'public') throw new Error(`expected public key, got ${key.type}`);
       return null;
     }
+    case 'bench':
+      return JSON.stringify(await bench(job));
     case 'thumbprint':
       return await jose.calculateJwkThumbprint(readJson(job.jwk), 'sha256');
     default:
       throw new Error(`unknown op ${job.op}`);
   }
+}
+
+// Time sign and verify in-process; keys are imported once, outside the timed loop.
+async function bench(job) {
+  const sk = await jose.importJWK(readJson(job.priv), job.alg);
+  const pk = await jose.importJWK(readJson(job.pub), job.alg);
+  const payload = readFileSync(job.payload);
+  const sign = () => new jose.CompactSign(payload).setProtectedHeader({ alg: job.alg, typ: 'JWT' }).sign(sk);
+  const verify = (t) => jose.compactVerify(t, pk, { algorithms: [job.alg] });
+  const tok = await sign();
+  const out = { sign: [], verify: [] };
+  for (let i = 0; i < job.warmup; i++) { await sign(); await verify(tok); }
+  for (let i = 0; i < job.n; i++) {
+    const t = process.hrtime.bigint(); await sign(); out.sign.push(Number(process.hrtime.bigint() - t));
+  }
+  for (let i = 0; i < job.n; i++) {
+    const t = process.hrtime.bigint(); await verify(tok); out.verify.push(Number(process.hrtime.bigint() - t));
+  }
+  return out;
 }
 
 const jobs = readJson(process.argv[2]).jobs;

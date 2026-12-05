@@ -13,12 +13,16 @@ type Res = Result<Option<String>, String>;
 fn claims_from_payload(path: &str) -> Result<JWTClaims<NoCustomClaims>, String> {
     let bytes = fs::read(path).map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_slice(&bytes).map_err(|e| format!("payload is not JSON: {e}"))?;
+    Ok(claims_from_value(&v))
+}
+
+fn claims_from_value(v: &Value) -> JWTClaims<NoCustomClaims> {
     let mut c = Claims::create(Duration::from_days(3650));
     if let Some(s) = v.get("iss").and_then(Value::as_str) { c = c.with_issuer(s); }
     if let Some(s) = v.get("sub").and_then(Value::as_str) { c = c.with_subject(s); }
     if let Some(s) = v.get("aud").and_then(Value::as_str) { c = c.with_audience(s); }
     if let Some(s) = v.get("jti").and_then(Value::as_str) { c = c.with_jwt_id(s); }
-    Ok(c)
+    c
 }
 
 macro_rules! dispatch {
@@ -52,6 +56,36 @@ macro_rules! dispatch {
             "thumbprint" => {
                 let pk = <$pk>::from_jwk(&read("jwk")?).map_err(|e| e.to_string())?;
                 Ok(Some(pk.jwk_thumbprint()))
+            }
+            "bench" => {
+                // keys parsed once, outside the timed loop; each sign builds fresh claims
+                let kp = <$kp>::from_jwk(&read("priv")?).map_err(|e| e.to_string())?;
+                let pk = <$pk>::from_jwk(&read("pub")?).map_err(|e| e.to_string())?;
+                let payload: Value = serde_json::from_slice(&fs::read(s("payload")).map_err(|e| e.to_string())?)
+                    .map_err(|e| format!("payload is not JSON: {e}"))?;
+                let warmup = job["warmup"].as_u64().unwrap_or(0);
+                let n = job["n"].as_u64().unwrap_or(0) as usize;
+                let sign = || -> Result<String, String> {
+                    kp.sign(claims_from_value(&payload)).map_err(|e| e.to_string())
+                };
+                let tok = sign()?;
+                let verify = |t: &str| pk.verify_token::<NoCustomClaims>(t, None).map(|_| ()).map_err(|e| e.to_string());
+                for _ in 0..warmup {
+                    sign()?;
+                    verify(&tok)?;
+                }
+                let (mut sv, mut vv) = (Vec::with_capacity(n), Vec::with_capacity(n));
+                for _ in 0..n {
+                    let t = std::time::Instant::now();
+                    sign()?;
+                    sv.push(t.elapsed().as_nanos() as u64);
+                }
+                for _ in 0..n {
+                    let t = std::time::Instant::now();
+                    verify(&tok)?;
+                    vv.push(t.elapsed().as_nanos() as u64);
+                }
+                Ok(Some(json!({"sign": sv, "verify": vv}).to_string()))
             }
             op => Err(format!("unknown op {op}")),
         }

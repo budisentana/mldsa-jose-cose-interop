@@ -1,6 +1,7 @@
 """Harness CLI for Python jwcrypto (see docs/cli-protocol.md)."""
 import json
 import sys
+import time
 
 from jwcrypto import jwk, jws
 
@@ -49,7 +50,42 @@ def run(job):
         return None
     if op == "thumbprint":
         return load_jwk(job["jwk"]).thumbprint()
+    if op == "bench":
+        return json.dumps(bench(job))
     raise ValueError(f"unknown op {op}")
+
+
+def bench(job):
+    """Time sign and verify in-process; keys are parsed once, outside the timed loop."""
+    alg = job["alg"]
+    sk, pk = load_jwk(job["priv"]), load_jwk(job["pub"])
+    with open(job["payload"], "rb") as f:
+        payload = f.read()
+    header = json.dumps({"alg": alg, "typ": "JWT"}, separators=(",", ":"))
+
+    def sign():
+        obj = jws.JWS(payload)
+        obj.allowed_algs = [alg]
+        obj.add_signature(sk, alg=alg, protected=header)
+        return obj.serialize(compact=True)
+
+    def verify(tok):
+        obj = jws.JWS()
+        obj.allowed_algs = [alg]
+        obj.deserialize(tok)
+        obj.verify(pk, alg=alg)
+        return obj.payload
+
+    tok = sign()
+    out = {"sign": [], "verify": []}
+    for _ in range(job["warmup"]):
+        sign()
+        verify(tok)
+    for _ in range(job["n"]):
+        t = time.perf_counter_ns(); sign(); out["sign"].append(time.perf_counter_ns() - t)
+    for _ in range(job["n"]):
+        t = time.perf_counter_ns(); verify(tok); out["verify"].append(time.perf_counter_ns() - t)
+    return out
 
 
 def main():
