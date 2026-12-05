@@ -1,4 +1,4 @@
-module github.com/budisentana/pq-jose-interop/go
+module github.com/budisentana/mldsa-jose-cose-interop/go
 
 go 1.27
 

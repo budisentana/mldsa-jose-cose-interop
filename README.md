@@ -1,4 +1,4 @@
-# pq-jose-interop
+# mldsa-jose-cose-interop
 
 Cross-language interoperability of post-quantum (ML-DSA, RFC 9964) JWT/JOSE and COSE
 token libraries in Go, Java, Python, Rust and Node.

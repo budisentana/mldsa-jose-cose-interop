@@ -1,5 +1,5 @@
 {
-  "name": "pq-jose-interop-node",
+  "name": "mldsa-jose-cose-interop-node",
   "version": "0.1.0",
   "private": true,
   "type": "module",

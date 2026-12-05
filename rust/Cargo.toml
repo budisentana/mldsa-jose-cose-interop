@@ -1,5 +1,5 @@
 [package]
-name = "pq-jose-interop-rust"
+name = "mldsa-jose-cose-interop-rust"
 version = "0.1.0"
 edition = "2021"
 publish = false
