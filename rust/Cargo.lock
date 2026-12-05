@@ -764,6 +764,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "mldsa-jose-cose-interop-rust"
+version = "0.1.0"
+dependencies = [
+ "coset",
+ "jwt-simple",
+ "ml-dsa",
+ "serde_json",
+]
+
+[[package]]
 name = "module-lattice"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -875,15 +885,6 @@ dependencies = [
  "cpubits",
  "cpufeatures",
  "universal-hash",
-]
-
-[[package]]
-name = "mldsa-jose-cose-interop-rust"
-version = "0.1.0"
-dependencies = [
- "coset",
- "jwt-simple",
- "ml-dsa",
 ]
 
 [[package]]

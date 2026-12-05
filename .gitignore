@@ -10,3 +10,9 @@ rust/target/
 java/target/
 # Results scratch
 results/tmp/
+java/cp.txt
+go/bin/
+results/*/keys/
+results/*/tokens/
+results/*/jobs/
+results/*/vectors/

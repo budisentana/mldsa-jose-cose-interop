@@ -1,0 +1,19 @@
+impl,alg,import_rfc_pub,thumbprint_eq_rfc_kid,verify_rfc_jws,rfc_payload_returned,sign_with_rfc_priv,rfc_priv_tokens_verified_by,errors
+go-jwx,ML-DSA-44,True,True,True,True,True,6/6,
+go-jwx,ML-DSA-65,True,True,True,True,True,6/6,
+go-jwx,ML-DSA-87,True,True,True,True,True,6/6,
+go-gojose,ML-DSA-44,True,True,True,True,True,6/6,
+go-gojose,ML-DSA-65,True,True,True,True,True,6/6,
+go-gojose,ML-DSA-87,True,True,True,True,True,6/6,
+java-nimbus,ML-DSA-44,True,True,True,True,True,6/6,
+java-nimbus,ML-DSA-65,True,True,True,True,True,6/6,
+java-nimbus,ML-DSA-87,True,True,True,True,True,6/6,
+py-jwcrypto,ML-DSA-44,True,True,True,True,True,6/6,
+py-jwcrypto,ML-DSA-65,True,True,True,True,True,6/6,
+py-jwcrypto,ML-DSA-87,True,True,True,True,True,6/6,
+rs-jwtsimple,ML-DSA-44,True,True,False,False,True,6/6,t0-verify: expected value at line 1 column 1
+rs-jwtsimple,ML-DSA-65,True,True,False,False,True,6/6,t0-verify: expected value at line 1 column 1
+rs-jwtsimple,ML-DSA-87,True,True,False,False,True,6/6,t0-verify: expected value at line 1 column 1
+node-jose,ML-DSA-44,True,True,True,True,True,6/6,
+node-jose,ML-DSA-65,True,True,True,True,True,6/6,
+node-jose,ML-DSA-87,True,True,True,True,True,6/6,

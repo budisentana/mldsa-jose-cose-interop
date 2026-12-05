@@ -1,0 +1,18 @@
+{"error":null,"id":"keygen|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"t0-thumb|ML-DSA-44","ok":true,"value":"T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o"}
+{"error":"expected value at line 1 column 1","id":"t0-verify|ML-DSA-44","ok":false,"value":null}
+{"error":null,"id":"t0-sign|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"keygen|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"t0-thumb|ML-DSA-65","ok":true,"value":"Suiu29qbfuaBaR4Ats-c6XQBePB_OpAxAwcTR_0KXVM"}
+{"error":"expected value at line 1 column 1","id":"t0-verify|ML-DSA-65","ok":false,"value":null}
+{"error":null,"id":"t0-sign|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"keygen|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"t0-thumb|ML-DSA-87","ok":true,"value":"tRn1JNIkgMsABVQBlXeDHxAIcclh-2IX0UdDEzPt5XU"}
+{"error":"expected value at line 1 column 1","id":"t0-verify|ML-DSA-87","ok":false,"value":null}
+{"error":null,"id":"t0-sign|ML-DSA-87","ok":true,"value":null}

@@ -5,8 +5,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "== Python"
 cd "$ROOT/python"
-[ -d .venv ] || python3 -m venv .venv
-.venv/bin/pip install -q -r requirements.txt
+[ -x .venv/bin/python ] && .venv/bin/python -c "import sys" 2>/dev/null || python3 -m venv --clear .venv
+.venv/bin/python -m pip install -q -r requirements.txt
 .venv/bin/python env_check.py
 
 echo "== Node"

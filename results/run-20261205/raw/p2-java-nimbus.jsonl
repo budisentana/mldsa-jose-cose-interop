@@ -1,0 +1,90 @@
+{"id":"import|go-jwx|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-jwx|ML-DSA-44","ok":true,"error":null,"value":"IFzzs32IL7gzsghSXFgpUcaEgOsYFDh72LTbDsXiG9w"}
+{"id":"verify|go-jwx|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-jwx|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-jwx|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|go-jwx|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-jwx|ML-DSA-65","ok":true,"error":null,"value":"tph1jH2of14Q6IZqIMtbq6TwNqq2902WTNOITgM-XVY"}
+{"id":"verify|go-jwx|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-jwx|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-jwx|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|go-jwx|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-jwx|ML-DSA-87","ok":true,"error":null,"value":"AkxSlsKriuL0sxjOZd0dp57h7RHZhv_18ubgD2TMNVg"}
+{"id":"verify|go-jwx|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-jwx|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-jwx|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|go-gojose|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-gojose|ML-DSA-44","ok":true,"error":null,"value":"eD6EWd1ZdN76SAJiAVIFYwSFgiCYMcLGt5F9o_tkF1o"}
+{"id":"verify|go-gojose|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-gojose|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-gojose|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|go-gojose|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-gojose|ML-DSA-65","ok":true,"error":null,"value":"_TJP8ESNPRcu5Q8xMCo-XVYMdpYgUhRzf1m05rdvNNY"}
+{"id":"verify|go-gojose|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-gojose|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-gojose|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|go-gojose|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|go-gojose|ML-DSA-87","ok":true,"error":null,"value":"bivI5mmHx5WBd6TfAzLtgdfZDK5kwlN_IrhNPZ0DjMQ"}
+{"id":"verify|go-gojose|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|go-gojose|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|go-gojose|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|java-nimbus|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|java-nimbus|ML-DSA-44","ok":true,"error":null,"value":"cdw8YbzXSwibGHNlHsnb_K6MiEWE3oASPiocC_6ijBw"}
+{"id":"verify|java-nimbus|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|java-nimbus|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|java-nimbus|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|java-nimbus|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|java-nimbus|ML-DSA-65","ok":true,"error":null,"value":"BwqGv3TyHJ5cIof9k9egg3reBo_n202icSjnlZDd988"}
+{"id":"verify|java-nimbus|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|java-nimbus|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|java-nimbus|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|java-nimbus|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|java-nimbus|ML-DSA-87","ok":true,"error":null,"value":"oRiyR3h6Mv61YyS0rSgwOzKgBgrccLU3hyku98mKPZc"}
+{"id":"verify|java-nimbus|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|java-nimbus|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|java-nimbus|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|py-jwcrypto|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|py-jwcrypto|ML-DSA-44","ok":true,"error":null,"value":"Bm3y08cEAbjHOfpoV5eLvGc5Ubqlz7yJtBzm-IGptJ8"}
+{"id":"verify|py-jwcrypto|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|py-jwcrypto|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|py-jwcrypto|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|py-jwcrypto|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|py-jwcrypto|ML-DSA-65","ok":true,"error":null,"value":"Q-S8Bjbj0TO19dXgPkc9qr1-bAZsiQmyDhaq5IRn2tE"}
+{"id":"verify|py-jwcrypto|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|py-jwcrypto|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|py-jwcrypto|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|py-jwcrypto|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|py-jwcrypto|ML-DSA-87","ok":true,"error":null,"value":"izSnIYEX31U2Rzd9yARbJnC4Nnr3jJpSUEjjWZ5U_lQ"}
+{"id":"verify|py-jwcrypto|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|py-jwcrypto|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|py-jwcrypto|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|rs-jwtsimple|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|rs-jwtsimple|ML-DSA-44","ok":true,"error":null,"value":"sqgBdnnp2Q1FpYc4NIfKMCh9J17Mq3Y7voSnCKxDFHU"}
+{"id":"verify|rs-jwtsimple|ML-DSA-44","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"xsign|rs-jwtsimple|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|rs-jwtsimple|ML-DSA-44","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"import|rs-jwtsimple|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|rs-jwtsimple|ML-DSA-65","ok":true,"error":null,"value":"gGt9UuZLNL25BYj_nlS94yVlFxEk7mKzW7AFLcqFH6I"}
+{"id":"verify|rs-jwtsimple|ML-DSA-65","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"xsign|rs-jwtsimple|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|rs-jwtsimple|ML-DSA-65","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"import|rs-jwtsimple|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|rs-jwtsimple|ML-DSA-87","ok":true,"error":null,"value":"Odk5hgOdzU6Xmza9RvAP9KyOBAMk06mu5P51gqV6iLk"}
+{"id":"verify|rs-jwtsimple|ML-DSA-87","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"xsign|rs-jwtsimple|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|rs-jwtsimple|ML-DSA-87","ok":true,"error":null,"value":"{\"iat\":1796442993,\"exp\":2111802993,\"nbf\":1796442993,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t2\"}"}
+{"id":"import|node-jose|ML-DSA-44","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|node-jose|ML-DSA-44","ok":true,"error":null,"value":"-z_5KnFGqWGFrosQcYGMP7kW3xIriyhqWG5ZBdG_xVM"}
+{"id":"verify|node-jose|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|node-jose|ML-DSA-44","ok":true,"error":null,"value":null}
+{"id":"rfcverify|node-jose|ML-DSA-44","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|node-jose|ML-DSA-65","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|node-jose|ML-DSA-65","ok":true,"error":null,"value":"3Cn-3H37SATXp6sLJU6kTwTNrtPKnvb9KKTMxCWX1VU"}
+{"id":"verify|node-jose|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|node-jose|ML-DSA-65","ok":true,"error":null,"value":null}
+{"id":"rfcverify|node-jose|ML-DSA-65","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"import|node-jose|ML-DSA-87","ok":true,"error":null,"value":"nimbus JWK.parse: ParseException: Unsupported key type \"kty\" parameter: AKP"}
+{"id":"thumb|node-jose|ML-DSA-87","ok":true,"error":null,"value":"Xqk58d5eZbEItcRIcH-0svoO0yfJ1q2TnqBqOOyodjk"}
+{"id":"verify|node-jose|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}
+{"id":"xsign|node-jose|ML-DSA-87","ok":true,"error":null,"value":null}
+{"id":"rfcverify|node-jose|ML-DSA-87","ok":true,"error":null,"value":"{\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"iat\":1764892800,\"exp\":4102444800,\"jti\":\"t2\"}"}

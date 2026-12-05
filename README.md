@@ -24,6 +24,17 @@ Python 3.13, Go (the `go` command downloads toolchain 1.27.4 automatically), Rus
 JDK 21 with Maven 3.9, npm (Node 26.14.0 is installed from npm). The Rust build compiles
 BoringSSL, so `cmake` and a C/C++ compiler are needed.
 
+## Running the tests
+
+```sh
+./scripts/build.sh                      # build every harness CLI
+python3 driver/run_t0_t2.py RUN_NAME    # T0 (RFC 9964 examples), T1, T2
+```
+
+Results go to `results/RUN_NAME/`: CSV files per test block, `formats.csv`, `env.json`
+and `summary.md`. The harness protocol is described in `docs/cli-protocol.md`; the RFC 9964
+examples in `vectors/rfc9964/` were extracted with `driver/extract_rfc9964.py`.
+
 ## Quick check
 
 ```sh
