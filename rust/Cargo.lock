@@ -767,6 +767,7 @@ dependencies = [
 name = "mldsa-jose-cose-interop-rust"
 version = "0.1.0"
 dependencies = [
+ "ciborium",
  "coset",
  "jwt-simple",
  "ml-dsa",

@@ -13,9 +13,10 @@ npm ci --silent
 cd "$ROOT/go"
 mkdir -p bin
 go build -o bin/cli ./cmd/cli
+go build -o bin/cosecli ./cmd/cosecli
 
 cd "$ROOT/rust"
-cargo build -q --release --locked --bin cli
+cargo build -q --release --locked --bin cli --bin cose_cli
 
 cd "$ROOT/java"
 mvn -q -B compile

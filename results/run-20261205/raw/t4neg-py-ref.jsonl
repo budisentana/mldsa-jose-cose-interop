@@ -1,0 +1,19 @@
+{"id": "D0", "ok": true, "error": null, "value": "a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"id": "D1", "ok": true, "error": null, "value": "a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"id": "M01", "ok": false, "error": "ValueError: protected alg -48 not accepted", "value": null}
+{"id": "M02", "ok": false, "error": "ValueError: protected alg None not accepted", "value": null}
+{"id": "M03", "ok": false, "error": "InvalidSignature: ", "value": null}
+{"id": "M04", "ok": false, "error": "InvalidSignature: ", "value": null}
+{"id": "M05", "ok": false, "error": "InvalidSignature: ", "value": null}
+{"id": "M06", "ok": false, "error": "ValueError: unsupported critical header parameter(s) [-65537]", "value": null}
+{"id": "M07", "ok": false, "error": "InvalidSignature: ", "value": null}
+{"id": "M08", "ok": false, "error": "InvalidSignature: ", "value": null}
+{"id": "M09", "ok": false, "error": "ValueError: unexpected CBOR tag 17", "value": null}
+{"id": "M10", "ok": false, "error": "ValueError: protected alg -17 not accepted", "value": null}
+{"id": "M11", "ok": false, "error": "ValueError: unsupported critical header parameter(s) [99]", "value": null}
+{"id": "CK01", "ok": false, "error": "ValueError: public COSE_Key contains priv", "value": null}
+{"id": "CK02", "ok": false, "error": "ValueError: AKP COSE_Key without alg", "value": null}
+{"id": "CK03", "ok": false, "error": "ValueError: An ML-DSA-65 public key is 1952 bytes long", "value": null}
+{"id": "CK04", "ok": false, "error": "TypeError: Cannot convert \"<class 'str'>\" instance to a buffer.\nDid you mean to pass a bytestring instead?", "value": null}
+{"id": "CK05", "ok": false, "error": "ValueError: priv is not a 32-byte seed", "value": null}
+{"id": "CK06", "ok": false, "error": "ValueError: pub does not match the key derived from priv", "value": null}

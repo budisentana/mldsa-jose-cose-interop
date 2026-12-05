@@ -1,0 +1,19 @@
+{"error":null,"id":"D0","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":null,"id":"D1","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":"*fmt.wrapError: algorithm mismatch: verifier Algorithm(-49): header Algorithm(-48)","id":"M01","ok":false,"value":null}
+{"error":"*errors.errorString: algorithm not found","id":"M02","ok":false,"value":null}
+{"error":"*errors.errorString: verification error","id":"M03","ok":false,"value":null}
+{"error":"*errors.errorString: verification error","id":"M04","ok":false,"value":null}
+{"error":"*errors.errorString: verification error","id":"M05","ok":false,"value":null}
+{"error":null,"id":"M06","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":"*errors.errorString: verification error","id":"M07","ok":false,"value":null}
+{"error":"*errors.errorString: verification error","id":"M08","ok":false,"value":null}
+{"error":"*errors.errorString: cbor: invalid COSE_Sign1_Tagged object","id":"M09","ok":false,"value":null}
+{"error":"*fmt.wrapError: cbor: invalid protected header: cbor: found duplicate map key \"1\" at map element index 1","id":"M10","ok":false,"value":null}
+{"error":null,"id":"M11","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":"*errors.errorString: not an AKP COSE_Key (kty=1)","id":"CK01","ok":false,"value":null}
+{"error":"*errors.errorString: AKP COSE_Key without alg","id":"CK02","ok":false,"value":null}
+{"error":"*errors.errorString: mldsa: invalid public key length","id":"CK03","ok":false,"value":null}
+{"error":"*errors.errorString: AKP COSE_Key without pub","id":"CK04","ok":false,"value":null}
+{"error":"*errors.errorString: mldsa: invalid seed length","id":"CK05","ok":false,"value":null}
+{"error":"*errors.errorString: pub does not match the key derived from priv","id":"CK06","ok":false,"value":null}

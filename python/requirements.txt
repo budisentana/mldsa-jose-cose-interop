@@ -5,3 +5,4 @@ joserfc==1.8.0
 cwt==4.0.0
 pycose==1.1.0
 python-jose==3.5.0
+cbor2==6.3.0

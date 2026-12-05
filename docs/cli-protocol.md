@@ -25,3 +25,16 @@ An implementation must not stop on a failed job; it records the error and contin
 examples (whose payload is not JSON) can be processed. The one exception is Rust
 `jwt-simple`, which only offers a JWT API: its `sign` sends the payload as custom claims
 and adds `iat`/`exp`/`nbf`, and its `verify` returns the claims as JSON.
+
+## COSE harness
+
+COSE CLIs (`python/cose_cli.py`, `node/cose_cli.mjs`, `go/cmd/cosecli`, `rust` binary
+`cose_cli`) use the same job file and result format with these ops. Keys are AKP COSE_Keys
+(RFC 9964) stored as binary CBOR; messages are COSE_Sign1 with an empty external AAD.
+
+| op | fields | effect | `value` on success |
+|---|---|---|---|
+| `keygen` | `alg`, `out_priv`, `out_pub` | write private and public AKP COSE_Key | – |
+| `sign` | `alg`, `priv`, `payload`, `out` | tagged COSE_Sign1 (tag 18), `alg` in the protected header | – |
+| `verify` | `alg`, `pub`, `token` | verify a tagged or untagged COSE_Sign1, accepting only `alg` | payload, hex |
+| `import_pub` | `alg`, `key` | parse a public AKP COSE_Key | – |

@@ -1,0 +1,19 @@
+{"error":null,"id":"D0","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":null,"id":"D1","ok":true,"value":"a6016e696e7465726f702d64726976657202657376632d6103657376632d62041af4865700061a6932208007427434"}
+{"error":"protected alg Some(Assigned(ML_DSA_44)) not accepted","id":"M01","ok":false,"value":null}
+{"error":"protected alg None not accepted","id":"M02","ok":false,"value":null}
+{"error":"signature verification failed","id":"M03","ok":false,"value":null}
+{"error":"malformed signature","id":"M04","ok":false,"value":null}
+{"error":"signature verification failed","id":"M05","ok":false,"value":null}
+{"error":"unsupported critical header parameter(s) [PrivateUse(-65537)]","id":"M06","ok":false,"value":null}
+{"error":"signature verification failed","id":"M07","ok":false,"value":null}
+{"error":"signature verification failed","id":"M08","ok":false,"value":null}
+{"error":"COSE_Sign1: got tag, expected array","id":"M09","ok":false,"value":null}
+{"error":"COSE_Sign1: duplicate map key","id":"M10","ok":false,"value":null}
+{"error":"COSE_Sign1: expected value in IANA or private use range","id":"M11","ok":false,"value":null}
+{"error":"not an AKP COSE_Key (kty=Assigned(OKP))","id":"CK01","ok":false,"value":null}
+{"error":"AKP COSE_Key without alg","id":"CK02","ok":false,"value":null}
+{"error":"public key is 1312 bytes, wrong length for ML_DSA_65","id":"CK03","ok":false,"value":null}
+{"error":"AKP COSE_Key without pub","id":"CK04","ok":false,"value":null}
+{"error":"priv is 4032 bytes, expected 32-byte seed","id":"CK05","ok":false,"value":null}
+{"error":"pub does not match the key derived from priv","id":"CK06","ok":false,"value":null}

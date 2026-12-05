@@ -33,10 +33,10 @@ signs and verifies ML-DSA tokens without user-written crypto glue.
 
 | Language | Library | Version | ML-DSA | ML-DSA backend | AKP COSE_Key | Role in study |
 |---|---|---|---|---|---|---|
-| Go | veraison/go-cose | v1.3.0 | none (`-49`: "algorithm not supported") | – | – | adapter over `crypto/mldsa` |
+| Go | veraison/go-cose | v1.3.0 | none (`-49`: "algorithm not supported"; `Key` rejects kty 7) | – | – | adapter over `crypto/mldsa` |
 | Java | cose-java | 1.1.0 | none | – | – | not covered (see test matrix) |
-| Python | python-cwt | 4.0.0 | none | – | – | readiness only |
-| Python | pycose | 1.1.0 | none | – | – | adapter over pyca/cryptography |
+| Python | python-cwt | 4.0.0 | none (`Unsupported or unknown kty(1): 7`) | – | – | readiness only |
+| Python | pycose | 1.1.0 | none (unhandled `KeyError: 7` on an AKP COSE_Key; key classes hard-coded) | – | – | readiness only; T4 uses a reference implementation (cbor2 + pyca) |
 | Rust | coset | 0.4.2 | codepoints and AKP key structure; crypto supplied by caller | RustCrypto `ml-dsa` 0.1.2 | yes | implementation (structural) |
 | Node | @ldclabs/cose-ts | 1.8.0 | native | @noble/post-quantum 0.7.1 (pure JS) | yes | implementation |
 | Node | @transmute/cose | 0.3.0 | none | – | – | readiness only |

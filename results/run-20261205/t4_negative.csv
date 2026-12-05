@@ -1,0 +1,78 @@
+case,impl,expected,outcome,conforms,error,note,desc,ref
+D0,go-cose,accept,accept,True,,,valid tagged COSE_Sign1 (control),
+D0,py-ref,accept,accept,True,,,valid tagged COSE_Sign1 (control),
+D0,rs-coset,accept,accept,True,,,valid tagged COSE_Sign1 (control),
+D0,node-cosets,accept,accept,True,,,valid tagged COSE_Sign1 (control),
+D1,go-cose,either,accept,True,,,valid untagged COSE_Sign1,RFC 9052 §2 (tag use is application-defined)
+D1,py-ref,either,accept,True,,,valid untagged COSE_Sign1,RFC 9052 §2 (tag use is application-defined)
+D1,rs-coset,either,accept,True,,,valid untagged COSE_Sign1,RFC 9052 §2 (tag use is application-defined)
+D1,node-cosets,either,accept,True,,,valid untagged COSE_Sign1,RFC 9052 §2 (tag use is application-defined)
+M01,go-cose,reject,reject,True,*fmt.wrapError: algorithm mismatch: verifier Algorithm(-49): header Algorithm(-48),,"protected alg -48 (ML-DSA-44, own valid signature); verifier allows only -49",RFC 9052 §8
+M01,py-ref,reject,reject,True,ValueError: protected alg -48 not accepted,,"protected alg -48 (ML-DSA-44, own valid signature); verifier allows only -49",RFC 9052 §8
+M01,rs-coset,reject,reject,True,protected alg Some(Assigned(ML_DSA_44)) not accepted,,"protected alg -48 (ML-DSA-44, own valid signature); verifier allows only -49",RFC 9052 §8
+M01,node-cosets,reject,reject,True,"Error: cose-ts: Sign1Message.fromBytes: alg mismatch, expected -48, got -49",,"protected alg -48 (ML-DSA-44, own valid signature); verifier allows only -49",RFC 9052 §8
+M02,go-cose,either,reject,True,*errors.errorString: algorithm not found,,alg only in the unprotected header (empty protected header),RFC 9052 §3.1 (alg MUST be authenticated where changing it is an attack vector)
+M02,py-ref,either,reject,True,ValueError: protected alg None not accepted,,alg only in the unprotected header (empty protected header),RFC 9052 §3.1 (alg MUST be authenticated where changing it is an attack vector)
+M02,rs-coset,either,reject,True,protected alg None not accepted,,alg only in the unprotected header (empty protected header),RFC 9052 §3.1 (alg MUST be authenticated where changing it is an attack vector)
+M02,node-cosets,either,accept,True,,,alg only in the unprotected header (empty protected header),RFC 9052 §3.1 (alg MUST be authenticated where changing it is an attack vector)
+M03,go-cose,reject,reject,True,*errors.errorString: verification error,,one bit flipped in the signature,
+M03,py-ref,reject,reject,True,InvalidSignature: ,,one bit flipped in the signature,
+M03,rs-coset,reject,reject,True,signature verification failed,,one bit flipped in the signature,
+M03,node-cosets,reject,reject,True,Error: cose-ts: Sign1Message.fromBytes: signature mismatch,,one bit flipped in the signature,
+M04,go-cose,reject,reject,True,*errors.errorString: verification error,,signature truncated by one byte,
+M04,py-ref,reject,reject,True,InvalidSignature: ,,signature truncated by one byte,
+M04,rs-coset,reject,reject,True,malformed signature,,signature truncated by one byte,
+M04,node-cosets,reject,reject,True,Error: cose-ts: Sign1Message.fromBytes: signature mismatch,,signature truncated by one byte,
+M05,go-cose,reject,reject,True,*errors.errorString: verification error,,payload changed after signing,
+M05,py-ref,reject,reject,True,InvalidSignature: ,,payload changed after signing,
+M05,rs-coset,reject,reject,True,signature verification failed,,payload changed after signing,
+M05,node-cosets,reject,reject,True,Error: cose-ts: Sign1Message.fromBytes: signature mismatch,,payload changed after signing,
+M06,go-cose,reject,accept,False,,,crit lists an unknown private-use protected header label (-65537),RFC 9052 §3.1 (MUST reject)
+M06,py-ref,reject,reject,True,ValueError: unsupported critical header parameter(s) [-65537],,crit lists an unknown private-use protected header label (-65537),RFC 9052 §3.1 (MUST reject)
+M06,rs-coset,reject,reject,True,unsupported critical header parameter(s) [PrivateUse(-65537)],,crit lists an unknown private-use protected header label (-65537),RFC 9052 §3.1 (MUST reject)
+M06,node-cosets,reject,reject,True,Error: cose-ts: critical header parameter -65537 is not understood,,crit lists an unknown private-use protected header label (-65537),RFC 9052 §3.1 (MUST reject)
+M07,go-cose,reject,reject,True,*errors.errorString: verification error,,"signed with non-empty ML-DSA context string ""cose""",RFC 9964 §5
+M07,py-ref,reject,reject,True,InvalidSignature: ,,"signed with non-empty ML-DSA context string ""cose""",RFC 9964 §5
+M07,rs-coset,reject,reject,True,signature verification failed,,"signed with non-empty ML-DSA context string ""cose""",RFC 9964 §5
+M07,node-cosets,reject,reject,True,Error: cose-ts: Sign1Message.fromBytes: signature mismatch,,"signed with non-empty ML-DSA context string ""cose""",RFC 9964 §5
+M08,go-cose,reject,reject,True,*errors.errorString: verification error,,"signed with external AAD ""other-aad""; verifier uses empty AAD",RFC 9052 §4.4
+M08,py-ref,reject,reject,True,InvalidSignature: ,,"signed with external AAD ""other-aad""; verifier uses empty AAD",RFC 9052 §4.4
+M08,rs-coset,reject,reject,True,signature verification failed,,"signed with external AAD ""other-aad""; verifier uses empty AAD",RFC 9052 §4.4
+M08,node-cosets,reject,reject,True,Error: cose-ts: Sign1Message.fromBytes: signature mismatch,,"signed with external AAD ""other-aad""; verifier uses empty AAD",RFC 9052 §4.4
+M09,go-cose,reject,reject,True,*errors.errorString: cbor: invalid COSE_Sign1_Tagged object,,valid COSE_Sign1 under CBOR tag 17 (COSE_Mac0),RFC 9052 §2
+M09,py-ref,reject,reject,True,ValueError: unexpected CBOR tag 17,,valid COSE_Sign1 under CBOR tag 17 (COSE_Mac0),RFC 9052 §2
+M09,rs-coset,reject,reject,True,"COSE_Sign1: got tag, expected array",,valid COSE_Sign1 under CBOR tag 17 (COSE_Mac0),RFC 9052 §2
+M09,node-cosets,reject,reject,True,Error: CBOR decode error: tag not supported (17),,valid COSE_Sign1 under CBOR tag 17 (COSE_Mac0),RFC 9052 §2
+M10,go-cose,reject,reject,True,"*fmt.wrapError: cbor: invalid protected header: cbor: found duplicate map key ""1"" at map element index 1",,protected header with duplicate label 1 (-49 then -17),RFC 8949 §5.6 / RFC 9052 §3 (no duplicates)
+M10,py-ref,reject,reject,True,ValueError: protected alg -17 not accepted,,protected header with duplicate label 1 (-49 then -17),RFC 8949 §5.6 / RFC 9052 §3 (no duplicates)
+M10,rs-coset,reject,reject,True,COSE_Sign1: duplicate map key,,protected header with duplicate label 1 (-49 then -17),RFC 8949 §5.6 / RFC 9052 §3 (no duplicates)
+M10,node-cosets,reject,reject,True,"Error: CBOR decode error: found repeat map key ""1""",,protected header with duplicate label 1 (-49 then -17),RFC 8949 §5.6 / RFC 9052 §3 (no duplicates)
+M11,go-cose,reject,accept,False,,,crit lists an unassigned protected header label (99),RFC 9052 §3.1 (MUST reject)
+M11,py-ref,reject,reject,True,ValueError: unsupported critical header parameter(s) [99],,crit lists an unassigned protected header label (99),RFC 9052 §3.1 (MUST reject)
+M11,rs-coset,reject,reject,True,COSE_Sign1: expected value in IANA or private use range,,crit lists an unassigned protected header label (99),RFC 9052 §3.1 (MUST reject)
+M11,node-cosets,reject,reject,True,Error: cose-ts: critical header parameter 99 is not understood,,crit lists an unassigned protected header label (99),RFC 9052 §3.1 (MUST reject)
+CK01,go-cose,reject,reject,True,*errors.errorString: not an AKP COSE_Key (kty=1),,"OKP-style key (kty 1, crv label -1 = alg, x = public key)",RFC 9964 §3 (kty AKP = 7)
+CK01,py-ref,reject,reject,True,ValueError: public COSE_Key contains priv,,"OKP-style key (kty 1, crv label -1 = alg, x = public key)",RFC 9964 §3 (kty AKP = 7)
+CK01,rs-coset,reject,reject,True,not an AKP COSE_Key (kty=Assigned(OKP)),,"OKP-style key (kty 1, crv label -1 = alg, x = public key)",RFC 9964 §3 (kty AKP = 7)
+CK01,node-cosets,reject,reject,True,"Error: cose-ts: key kty mismatch, expected 7, got 1",,"OKP-style key (kty 1, crv label -1 = alg, x = public key)",RFC 9964 §3 (kty AKP = 7)
+CK02,go-cose,reject,reject,True,*errors.errorString: AKP COSE_Key without alg,,AKP COSE_Key without alg,RFC 9964 §3 (alg REQUIRED)
+CK02,py-ref,reject,reject,True,ValueError: AKP COSE_Key without alg,,AKP COSE_Key without alg,RFC 9964 §3 (alg REQUIRED)
+CK02,rs-coset,reject,reject,True,AKP COSE_Key without alg,,AKP COSE_Key without alg,RFC 9964 §3 (alg REQUIRED)
+CK02,node-cosets,reject,reject,True,Error: cose-ts: MLDSAKey is missing required alg,,AKP COSE_Key without alg,RFC 9964 §3 (alg REQUIRED)
+CK03,go-cose,reject,reject,True,*errors.errorString: mldsa: invalid public key length,,verify D0 with alg -49 key holding an ML-DSA-44 public key,RFC 9964 §7.3
+CK03,py-ref,reject,reject,True,ValueError: An ML-DSA-65 public key is 1952 bytes long,,verify D0 with alg -49 key holding an ML-DSA-44 public key,RFC 9964 §7.3
+CK03,rs-coset,reject,reject,True,"public key is 1312 bytes, wrong length for ML_DSA_65",,verify D0 with alg -49 key holding an ML-DSA-44 public key,RFC 9964 §7.3
+CK03,node-cosets,reject,reject,True,"Error: cose-ts: ML-DSA public key must be 1952 bytes, got 1312",,verify D0 with alg -49 key holding an ML-DSA-44 public key,RFC 9964 §7.3
+CK04,go-cose,reject,reject,True,*errors.errorString: AKP COSE_Key without pub,,public key given as a text string instead of a byte string,RFC 9964 §3 (bstr)
+CK04,py-ref,reject,reject,True,"TypeError: Cannot convert ""<class 'str'>"" instance to a buffer.
+Did you mean to pass a bytestring instead?",,public key given as a text string instead of a byte string,RFC 9964 §3 (bstr)
+CK04,rs-coset,reject,reject,True,AKP COSE_Key without pub,,public key given as a text string instead of a byte string,RFC 9964 §3 (bstr)
+CK04,node-cosets,reject,reject,True,"TypeError: pub must be a Uint8Array, but got 3e7a864979e4a1d1b78a1a8808bed90f3e6803ff1c77bca750e0f560e2145130484bf813d98c2e62a0e4c37dba4389416412b886d24899fd87644bf936baf501300288e7ce9ddc041366166040eecad68cf08e785cb63eed0c61c26d1b084daeee988477a8023678b6d0a80bcec04753a10bd8761f234bf7ad2ddf5078897a5",,public key given as a text string instead of a byte string,RFC 9964 §3 (bstr)
+CK05,go-cose,reject,reject,True,*errors.errorString: mldsa: invalid seed length,,priv holds the 4032-byte expanded private key,"RFC 9964 §4, §7.3"
+CK05,py-ref,reject,reject,True,ValueError: priv is not a 32-byte seed,,priv holds the 4032-byte expanded private key,"RFC 9964 §4, §7.3"
+CK05,rs-coset,reject,reject,True,"priv is 4032 bytes, expected 32-byte seed",,priv holds the 4032-byte expanded private key,"RFC 9964 §4, §7.3"
+CK05,node-cosets,reject,reject,True,"Error: cose-ts: ML-DSA private seed must be 32 bytes (RFC 9964 §4), got 4032",,priv holds the 4032-byte expanded private key,"RFC 9964 §4, §7.3"
+CK06,go-cose,either,reject,True,*errors.errorString: pub does not match the key derived from priv,,priv seed and pub from different key pairs,RFC 9964 §7.4
+CK06,py-ref,either,reject,True,ValueError: pub does not match the key derived from priv,,priv seed and pub from different key pairs,RFC 9964 §7.4
+CK06,rs-coset,either,reject,True,pub does not match the key derived from priv,,priv seed and pub from different key pairs,RFC 9964 §7.4
+CK06,node-cosets,either,reject,True,Error: cose-ts: COSE_Key AKP pub does not match ML-DSA private seed (RFC 9964 §7.4),,priv seed and pub from different key pairs,RFC 9964 §7.4

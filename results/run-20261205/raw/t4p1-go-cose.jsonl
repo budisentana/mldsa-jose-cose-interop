@@ -1,0 +1,15 @@
+{"error":null,"id":"keygen|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"t0-verify|ML-DSA-44","ok":true,"value":"68656c6c6f20706f7374207175616e74756d207369676e617475726573"}
+{"error":null,"id":"t0-sign|ML-DSA-44","ok":true,"value":null}
+{"error":null,"id":"keygen|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"t0-verify|ML-DSA-65","ok":true,"value":"68656c6c6f20706f7374207175616e74756d207369676e617475726573"}
+{"error":null,"id":"t0-sign|ML-DSA-65","ok":true,"value":null}
+{"error":null,"id":"keygen|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"sign|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"t0-import|ML-DSA-87","ok":true,"value":null}
+{"error":null,"id":"t0-verify|ML-DSA-87","ok":true,"value":"68656c6c6f20706f7374207175616e74756d207369676e617475726573"}
+{"error":null,"id":"t0-sign|ML-DSA-87","ok":true,"value":null}

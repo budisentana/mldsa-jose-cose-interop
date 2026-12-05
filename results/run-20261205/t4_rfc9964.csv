@@ -1,0 +1,13 @@
+impl,alg,import_rfc_pub,verify_rfc_sign1,rfc_payload_returned,sign_with_rfc_priv,rfc_priv_messages_verified_by,errors
+go-cose,ML-DSA-44,True,True,True,True,4/4,
+go-cose,ML-DSA-65,True,True,True,True,4/4,
+go-cose,ML-DSA-87,True,True,True,True,4/4,
+py-ref,ML-DSA-44,True,True,True,True,4/4,
+py-ref,ML-DSA-65,True,True,True,True,4/4,
+py-ref,ML-DSA-87,True,True,True,True,4/4,
+rs-coset,ML-DSA-44,True,True,True,True,4/4,
+rs-coset,ML-DSA-65,True,True,True,True,4/4,
+rs-coset,ML-DSA-87,True,True,True,True,4/4,
+node-cosets,ML-DSA-44,True,True,True,True,4/4,
+node-cosets,ML-DSA-65,True,True,True,True,4/4,
+node-cosets,ML-DSA-87,True,True,True,True,4/4,
