@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Node
+node_modules/
+# Rust
+rust/target/
+# Java
+java/target/
+# Results scratch
+results/tmp/

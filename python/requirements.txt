@@ -1,0 +1,7 @@
+cryptography==51.0.1
+jwcrypto==1.6.3
+PyJWT==2.15.1
+joserfc==1.8.0
+cwt==4.0.0
+pycose==1.1.0
+python-jose==3.5.0

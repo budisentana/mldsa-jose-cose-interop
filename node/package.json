@@ -1,0 +1,14 @@
+{
+  "name": "pq-jose-interop-node",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "env-check": "node env_check.mjs"
+  },
+  "dependencies": {
+    "@ldclabs/cose-ts": "1.8.0",
+    "jose": "6.2.19",
+    "node": "26.14.0"
+  }
+}
