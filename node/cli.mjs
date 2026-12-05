@@ -47,7 +47,7 @@ for (const job of jobs) {
   try {
     lines.push(JSON.stringify({ id: job.id, ok: true, error: null, value: await run(job) }));
   } catch (e) {
-    lines.push(JSON.stringify({ id: job.id, ok: false, error: `${e.code ?? e.name}: ${e.message}`, value: null }));
+    lines.push(JSON.stringify({ id: job.id, ok: false, error: `${e.name}${e.code ? ` (${e.code})` : ""}: ${e.message}`, value: null }));
   }
 }
 writeFileSync(process.argv[3], lines.join('\n') + '\n');

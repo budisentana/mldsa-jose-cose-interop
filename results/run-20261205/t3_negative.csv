@@ -1,0 +1,200 @@
+case,group,impl,expected,outcome,conforms,error_class,error,note,desc,ref
+C0,token,go-jwx,accept,accept,True,,,,valid ML-DSA-65 token (control),
+C0,token,go-gojose,accept,accept,True,,,,valid ML-DSA-65 token (control),
+C0,token,java-nimbus,accept,accept,True,,,,valid ML-DSA-65 token (control),
+C0,token,py-jwcrypto,accept,accept,True,,,,valid ML-DSA-65 token (control),
+C0,token,rs-jwtsimple,accept,accept,True,,,,valid ML-DSA-65 token (control),
+C0,token,node-jose,accept,accept,True,,,,valid ML-DSA-65 token (control),
+N01,token,go-jwx,reject,reject,True,algorithm,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: protected header ""alg"" ""ML-DSA-44"" does not match verification algorithm ""ML-DSA-65""
+jws.Verify: signature #1 could not be verified with an",,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N01,token,go-gojose,reject,reject,True,algorithm,"*jose.ErrUnexpectedSignatureAlgorithm: unexpected signature algorithm ""ML-DSA-44""; expected [""ML-DSA-65""]",,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N01,token,java-nimbus,reject,reject,True,algorithm,JOSEException: alg not accepted: ML-DSA-44,,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N01,token,py-jwcrypto,reject,reject,True,algorithm,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSSignature(\'""alg"" mismatch, requested ""ML-DSA-65"", found ""ML-DSA-44""\')]']",,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N01,token,rs-jwtsimple,reject,reject,True,algorithm,JWT algorithm mismatch,,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N01,token,node-jose,reject,reject,True,algorithm,"JOSEAlgNotAllowed (ERR_JOSE_ALG_NOT_ALLOWED): ""alg"" (Algorithm) Header Parameter value not allowed",,token is ML-DSA-44 (own valid signature); verifier allows only ML-DSA-65 with a 65 key,RFC 7515 §10.7
+N02,token,go-jwx,reject,reject,True,key,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa.Verify: ML-DSA parameter set mismatch: key is ML-DSA-44, algorithm is ML-DSA-65
+jws.Verify: signature #1 could not be verified with a",,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N02,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N02,token,java-nimbus,reject,reject,True,key,IllegalArgumentException: key alg ML-DSA-44 != ML-DSA-65,,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N02,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N02,token,rs-jwtsimple,reject,reject,True,key,Invalid public key,,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N02,token,node-jose,reject,reject,True,key,TypeError: JWK alg and alg option value mismatch,,header says ML-DSA-65 but signed with an ML-DSA-44 key; verifier given that 44 key (JWK alg ML-DSA-44) and allows ML-DSA-65,RFC 9964 §3 (alg REQUIRED on AKP keys)
+N03,token,go-jwx,reject,reject,True,algorithm,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: protected header ""alg"" ""none"" does not match verification algorithm ""ML-DSA-65""
+jws.Verify: signature #1 could not be verified with any of ",,"alg ""none"", empty signature",RFC 7515 §10.7
+N03,token,go-gojose,reject,reject,True,algorithm,"*jose.ErrUnexpectedSignatureAlgorithm: unexpected signature algorithm ""none""; expected [""ML-DSA-65""]",,"alg ""none"", empty signature",RFC 7515 §10.7
+N03,token,java-nimbus,reject,reject,True,header,ParseException: Invalid JWS header: Not a JWS header,,"alg ""none"", empty signature",RFC 7515 §10.7
+N03,token,py-jwcrypto,reject,reject,True,algorithm,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSSignature(\'""alg"" mismatch, requested ""ML-DSA-65"", found ""none""\')]']",,"alg ""none"", empty signature",RFC 7515 §10.7
+N03,token,rs-jwtsimple,reject,reject,True,algorithm,JWT algorithm mismatch,,"alg ""none"", empty signature",RFC 7515 §10.7
+N03,token,node-jose,reject,reject,True,algorithm,"JOSEAlgNotAllowed (ERR_JOSE_ALG_NOT_ALLOWED): ""alg"" (Algorithm) Header Parameter value not allowed",,"alg ""none"", empty signature",RFC 7515 §10.7
+N04,token,go-jwx,reject,reject,True,algorithm,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: protected header ""alg"" ""ES256"" does not match verification algorithm ""ML-DSA-65""
+jws.Verify: signature #1 could not be verified with any of",,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N04,token,go-gojose,reject,reject,True,algorithm,"*jose.ErrUnexpectedSignatureAlgorithm: unexpected signature algorithm ""ES256""; expected [""ML-DSA-65""]",,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N04,token,java-nimbus,reject,reject,True,algorithm,JOSEException: alg not accepted: ES256,,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N04,token,py-jwcrypto,reject,reject,True,algorithm,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSSignature(\'""alg"" mismatch, requested ""ML-DSA-65"", found ""ES256""\')]']",,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N04,token,rs-jwtsimple,reject,reject,True,algorithm,JWT algorithm mismatch,,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N04,token,node-jose,reject,reject,True,algorithm,"JOSEAlgNotAllowed (ERR_JOSE_ALG_NOT_ALLOWED): ""alg"" (Algorithm) Header Parameter value not allowed",,ES256 token signed by an EC P-256 key,RFC 7515 §10.7
+N05,token,go-jwx,reject,reject,True,algorithm,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: protected header ""alg"" ""ES256"" does not match verification algorithm ""ML-DSA-65""
+jws.Verify: signature #1 could not be verified with any of",,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N05,token,go-gojose,reject,reject,True,algorithm,"*jose.ErrUnexpectedSignatureAlgorithm: unexpected signature algorithm ""ES256""; expected [""ML-DSA-65""]",,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N05,token,java-nimbus,reject,reject,True,algorithm,JOSEException: alg not accepted: ES256,,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N05,token,py-jwcrypto,reject,reject,True,algorithm,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSSignature(\'""alg"" mismatch, requested ""ML-DSA-65"", found ""ES256""\')]']",,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N05,token,rs-jwtsimple,reject,reject,True,algorithm,JWT algorithm mismatch,,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N05,token,node-jose,reject,reject,True,algorithm,"JOSEAlgNotAllowed (ERR_JOSE_ALG_NOT_ALLOWED): ""alg"" (Algorithm) Header Parameter value not allowed",,header says ES256 but the signature is ML-DSA-65 by the right key,RFC 7515 §10.7
+N06,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys",,one bit flipped in the middle of the signature,
+N06,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,one bit flipped in the middle of the signature,
+N06,token,java-nimbus,reject,reject,True,signature,JOSEException: invalid signature,,one bit flipped in the middle of the signature,
+N06,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,one bit flipped in the middle of the signature,
+N06,token,rs-jwtsimple,reject,reject,True,signature,Signature tag didn't verify,,one bit flipped in the middle of the signature,
+N06,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,one bit flipped in the middle of the signature,
+N07,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature length
+jws.Verify: signature #1 could not be verified with any of the keys",,signature truncated by one byte,
+N07,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,signature truncated by one byte,
+N07,token,java-nimbus,reject,reject,True,signature,JOSEException: invalid signature,,signature truncated by one byte,
+N07,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,signature truncated by one byte,
+N07,token,rs-jwtsimple,reject,reject,True,signature,Signature tag didn't verify,,signature truncated by one byte,
+N07,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,signature truncated by one byte,
+N08,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature length
+jws.Verify: signature #1 could not be verified with any of the keys",,one zero byte appended to the signature,
+N08,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,one zero byte appended to the signature,
+N08,token,java-nimbus,reject,reject,True,signature,JOSEException: invalid signature,,one zero byte appended to the signature,
+N08,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,one zero byte appended to the signature,
+N08,token,rs-jwtsimple,reject,reject,True,signature,Signature tag didn't verify,,one zero byte appended to the signature,
+N08,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,one zero byte appended to the signature,
+N09,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys",,payload changed after signing (sub: svc-a -> svc-admin),
+N09,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,payload changed after signing (sub: svc-a -> svc-admin),
+N09,token,java-nimbus,reject,reject,True,signature,JOSEException: invalid signature,,payload changed after signing (sub: svc-a -> svc-admin),
+N09,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,payload changed after signing (sub: svc-a -> svc-admin),
+N09,token,rs-jwtsimple,reject,reject,True,signature,Signature tag didn't verify,,payload changed after signing (sub: svc-a -> svc-admin),
+N09,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,payload changed after signing (sub: svc-a -> svc-admin),
+N10,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys",,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N10,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N10,token,java-nimbus,reject,reject,True,signature,JOSEException: invalid signature,,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N10,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N10,token,rs-jwtsimple,reject,reject,True,signature,Signature tag didn't verify,,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N10,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,"signed with non-empty ML-DSA context string ""jose""",RFC 9964 §5 (ctx MUST be empty)
+N11,token,go-jwx,either,reject,True,header,"jws.verifyError: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: jsontext: duplicate object member name ""alg""",,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N11,token,go-gojose,either,reject,True,header,*errors.errorString: go-jose/go-jose: invalid protected header,,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N11,token,java-nimbus,either,reject,True,header,ParseException: Invalid JWS header: Invalid JSON object,,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N11,token,py-jwcrypto,either,accept,True,,,,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N11,token,rs-jwtsimple,either,reject,True,header,duplicate field `alg` at line 1 column 36,,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N11,token,node-jose,either,accept,True,,,,"duplicate alg members, last one is ML-DSA-65 (correct)","RFC 7515 §4: reject, or use the last member"
+N12,token,go-jwx,reject,reject,True,header,"jws.verifyError: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: jsontext: duplicate object member name ""alg""",,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N12,token,go-gojose,reject,reject,True,header,*errors.errorString: go-jose/go-jose: invalid protected header,,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N12,token,java-nimbus,reject,reject,True,header,ParseException: Invalid JWS header: Invalid JSON object,,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N12,token,py-jwcrypto,reject,reject,True,algorithm,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSSignature(\'""alg"" mismatch, requested ""ML-DSA-65"", found ""ML-DSA-44""\')]']",,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N12,token,rs-jwtsimple,reject,reject,True,header,duplicate field `alg` at line 1 column 36,,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N12,token,node-jose,reject,reject,True,algorithm,"JOSEAlgNotAllowed (ERR_JOSE_ALG_NOT_ALLOWED): ""alg"" (Algorithm) Header Parameter value not allowed",,"duplicate alg members, first one is ML-DSA-65, last one is ML-DSA-44",RFC 7515 §4: accepting means the parser kept the first member
+N13,token,go-jwx,reject,reject,True,header,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1 has invalid ""crit"" header: jws.Verify: ""crit"" header references extension ""x-must-understand"", but the recipient has not declared support for it (use jws.WithCritExtension(""x-must-unde",,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N13,token,go-gojose,reject,reject,True,header,*errors.errorString: go-jose/go-jose: unsupported critical header,,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N13,token,java-nimbus,reject,reject,True,header,JOSEException: unsupported critical header parameter(s): [x-must-understand],,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N13,token,py-jwcrypto,reject,reject,True,header,"InvalidJWSSignature: Verification failed for all signatures['Failed: [InvalidJWSObject(\'Invalid JWS Object [Unknown critical header: ""x-must-understand""]\')]']",,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N13,token,rs-jwtsimple,reject,reject,True,header,Unknown critical extension in token header,,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N13,token,node-jose,reject,reject,True,header,"JOSENotSupported (ERR_JOSE_NOT_SUPPORTED): Extension Header Parameter ""x-must-understand"" is not recognized",,crit lists an unknown header parameter,RFC 7515 §4.1.11 (MUST reject)
+N14,token,go-jwx,reject,accept,False,,,,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N14,token,go-gojose,reject,reject,True,format,base64.CorruptInputError: illegal base64 data at input byte 19,,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N14,token,java-nimbus,reject,accept,False,,,,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N14,token,py-jwcrypto,reject,reject,True,format,InvalidJWSObject: Invalid JWS Object [Invalid format],,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N14,token,rs-jwtsimple,reject,reject,True,format,Invalid input for the given encoding,,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N14,token,node-jose,reject,reject,True,signature,JWSInvalid (ERR_JWS_INVALID): Failed to base64url decode the signature,,signature encoded with standard base64 (+ and /) instead of base64url,RFC 7515 §2
+N15,token,go-jwx,reject,reject,True,signature,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys",,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N15,token,go-gojose,reject,reject,True,signature,*errors.errorString: go-jose/go-jose: error in cryptographic primitive,,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N15,token,java-nimbus,reject,reject,True,header,"ParseException: Invalid JWS header: Unsupported key type ""kty"" parameter: AKP",,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N15,token,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N15,token,rs-jwtsimple,reject,reject,True,header,"invalid type: map, expected a string at line 1 column 37",,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N15,token,node-jose,reject,reject,True,signature,JWSSignatureVerificationFailed (ERR_JWS_SIGNATURE_VERIFICATION_FAILED): signature verification failed,,"signed by an attacker key that is embedded in the header (""jwk""); verifier has the real key","RFC 7515 §4.1.3, §10"
+N16,token,go-jwx,either,accept,True,,,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N16,token,go-gojose,either,accept,True,,,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N16,token,java-nimbus,either,accept,True,,,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N16,token,py-jwcrypto,either,accept,True,,,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N16,token,rs-jwtsimple,either,reject,True,format,EOF while parsing a value at line 1 column 0,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N16,token,node-jose,either,accept,True,,,,"empty payload, valid signature",valid JWS; JWT layer may reject
+N17,token,go-jwx,either,accept,True,,,,"1 MiB payload, valid signature",size policy
+N17,token,go-gojose,either,accept,True,,,,"1 MiB payload, valid signature",size policy
+N17,token,java-nimbus,either,accept,True,,,,"1 MiB payload, valid signature",size policy
+N17,token,py-jwcrypto,either,accept,True,,,,"1 MiB payload, valid signature",size policy
+N17,token,rs-jwtsimple,either,reject,True,size,Token is too long,,"1 MiB payload, valid signature",size policy
+N17,token,node-jose,either,accept,True,,,,"1 MiB payload, valid signature",size policy
+K01,key,go-jwx,reject,reject,True,key,jwk.parseError: jwk.ParseKey: invalid key type from JSON (ML-DSA),,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K01,key,go-gojose,reject,reject,True,key,"*errors.errorString: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size",,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K01,key,java-nimbus,reject,reject,True,key,IllegalArgumentException: kty is not AKP: ML-DSA,,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K01,key,py-jwcrypto,reject,reject,True,key,"InvalidJWKType: Unknown type ""ML-DSA"", valid types are: ['EC', 'RSA', 'oct', 'OKP', 'AKP']",,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K01,key,rs-jwtsimple,reject,reject,True,key,Invalid public key,,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K01,key,node-jose,reject,reject,True,key,"JOSENotSupported (ERR_JOSE_NOT_SUPPORTED): Unsupported ""kty"" (Key Type) Parameter value",,"pre-RFC key type kty ""ML-DSA"" (drafts -02/-03)",RFC 9964 §3 (kty AKP)
+K02,key,go-jwx,reject,reject,True,key,"jwk.parseError: jwk.ParseKey: jwk.Parse: key validation failed: jwk.AKPPublicKey: missing ""alg"" field (required for AKP keys)",,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K02,key,go-gojose,reject,reject,True,key,"*errors.errorString: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size",,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K02,key,java-nimbus,reject,reject,True,key,IllegalArgumentException: AKP key without alg,,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K02,key,py-jwcrypto,reject,reject,True,key,"InvalidJWKValue: ""alg"" is required for AKP key type",,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K02,key,rs-jwtsimple,reject,reject,True,key,Invalid public key,,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K02,key,node-jose,reject,reject,True,algorithm,"TypeError: missing ""alg"" (Algorithm) Parameter value",,AKP public key without alg,RFC 9964 §3 (alg REQUIRED)
+K03,key,go-jwx,either,accept,True,,,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K03,key,go-gojose,either,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K03,key,java-nimbus,either,reject,True,key,IllegalArgumentException: 'encoding' has invalid length,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K03,key,py-jwcrypto,either,accept,True,,,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K03,key,rs-jwtsimple,either,reject,True,key,Invalid public key,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K03,key,node-jose,either,reject,True,key,DataError: Invalid keyData,,AKP public key one byte short,"RFC 9964 §7.3: validation may wait until use, see K03v"
+K04,key,go-jwx,either,accept,True,,,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K04,key,go-gojose,either,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K04,key,java-nimbus,either,reject,True,key,IllegalArgumentException: 'encoding' has invalid length,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K04,key,py-jwcrypto,either,accept,True,,,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K04,key,rs-jwtsimple,either,reject,True,key,Invalid public key,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K04,key,node-jose,either,reject,True,key,DataError: Invalid keyData,,alg ML-DSA-65 with an ML-DSA-44-sized public key,"RFC 9964 §7.3: validation may wait until use, see K04v"
+K05,key,go-jwx,either,reject,True,key,jwk.parseError: jwk.ParseKey: failed to unmarshal JSON into key (*jwk.okpPublicKey): failed to unmarshal JSON into key (*jwk.okpPublicKey): json: cannot unmarshal JSON object into Go jwk.okpPublicKey: failed to decode value for key crv: json: cannot unmarshal JSON string into Go jwa.EllipticCurveAlg,,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K05,key,go-gojose,either,reject,True,key,"*errors.errorString: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size",,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K05,key,java-nimbus,either,reject,True,key,IllegalArgumentException: kty is not AKP: OKP,,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K05,key,py-jwcrypto,either,accept,True,,,,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K05,key,rs-jwtsimple,either,reject,True,key,Invalid public key,,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K05,key,node-jose,either,reject,True,key,"JOSENotSupported (ERR_JOSE_NOT_SUPPORTED): Invalid or unsupported JWK ""alg"" (Algorithm) Parameter value",,"OKP-style key (kty OKP, crv ML-DSA-65, x = public key)",RFC 9964 §3 (kty AKP); see K05v
+K03v,key-use,go-jwx,reject,reject,True,key,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa.Verify: failed to construct ML-DSA public key: mldsa: invalid public key length
+jws.Verify: signature #1 could not be verified with a",,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K03v,key-use,go-gojose,reject,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length,,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K03v,key-use,java-nimbus,reject,reject,True,key,IllegalArgumentException: 'encoding' has invalid length,,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K03v,key-use,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K03v,key-use,rs-jwtsimple,reject,reject,True,key,Invalid public key,,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K03v,key-use,node-jose,reject,reject,True,key,DataError: Invalid keyData,,verify the valid C0 token with the one-byte-short public key (K03),RFC 9964 §7.3 (validate before use)
+K04v,key-use,go-jwx,reject,reject,True,key,"jws.verifyError: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa.Verify: failed to construct ML-DSA public key: mldsa: invalid public key length
+jws.Verify: signature #1 could not be verified with a",,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K04v,key-use,go-gojose,reject,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length,,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K04v,key-use,java-nimbus,reject,reject,True,key,IllegalArgumentException: 'encoding' has invalid length,,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K04v,key-use,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K04v,key-use,rs-jwtsimple,reject,reject,True,key,Invalid public key,,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K04v,key-use,node-jose,reject,reject,True,key,DataError: Invalid keyData,,"verify the N02 token (header ML-DSA-65, ML-DSA-44 signature) with the K04 key (alg ML-DSA-65, ML-DSA-44 public key)",RFC 9964 §7.3
+K05v,key-use,go-jwx,reject,reject,True,key,jwk.parseError: jwk.ParseKey: failed to unmarshal JSON into key (*jwk.okpPublicKey): failed to unmarshal JSON into key (*jwk.okpPublicKey): json: cannot unmarshal JSON object into Go jwk.okpPublicKey: failed to decode value for key crv: json: cannot unmarshal JSON string into Go jwa.EllipticCurveAlg,,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K05v,key-use,go-gojose,reject,reject,True,key,"*errors.errorString: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size",,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K05v,key-use,java-nimbus,reject,reject,True,key,IllegalArgumentException: kty is not AKP: OKP,,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K05v,key-use,py-jwcrypto,reject,reject,True,signature,"InvalidJWSSignature: Verification failed for all signatures[""Failed: [InvalidJWSSignature('Verification failed')]""]",,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K05v,key-use,rs-jwtsimple,reject,reject,True,key,Invalid public key,,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K05v,key-use,node-jose,reject,reject,True,key,"JOSENotSupported (ERR_JOSE_NOT_SUPPORTED): Invalid or unsupported JWK ""alg"" (Algorithm) Parameter value",,verify the valid C0 token with the OKP-style key (K05),RFC 9964 §3
+K06,key,go-jwx,accept,accept,True,,,,valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K06,key,go-gojose,accept,accept,True,,,,valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K06,key,java-nimbus,accept,accept,True,,,"nimbus JWK.parse: ParseException: Unsupported key type ""kty"" parameter: AKP",valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K06,key,py-jwcrypto,accept,accept,True,,,,valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K06,key,rs-jwtsimple,accept,accept,True,,,,valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K06,key,node-jose,accept,accept,True,,,,valid AKP public key with extra unknown members,RFC 7517 §4 (ignore unknown)
+K07,key,go-jwx,reject,reject,True,key,jws.signError: jws.Sign: failed to build signature: failed to sign payload: mldsa.Sign: failed to construct ML-DSA private key: mldsa: invalid seed length,,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K07,key,go-gojose,reject,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA private key: mldsa: invalid seed length,,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K07,key,java-nimbus,reject,reject,True,key,"IllegalArgumentException: priv is 4032 bytes, expected 32-byte seed",,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K07,key,py-jwcrypto,reject,reject,True,key,ValueError: An ML-DSA-65 seed is 32 bytes long,,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K07,key,rs-jwtsimple,reject,reject,True,key,Invalid key pair,,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K07,key,node-jose,reject,reject,True,key,DataError: Invalid keyData,,priv holds the 4032-byte expanded private key instead of the 32-byte seed,"RFC 9964 §4, §7.3 (seed length check MUST)"
+K08,key,go-jwx,reject,reject,True,key,jws.signError: jws.Sign: failed to build signature: failed to sign payload: mldsa.Sign: failed to construct ML-DSA private key: mldsa: invalid seed length,,priv is a 31-byte seed,RFC 9964 §7.3
+K08,key,go-gojose,reject,reject,True,key,*fmt.wrapError: go-jose/go-jose: invalid ML-DSA private key: mldsa: invalid seed length,,priv is a 31-byte seed,RFC 9964 §7.3
+K08,key,java-nimbus,reject,reject,True,key,"IllegalArgumentException: priv is 31 bytes, expected 32-byte seed",,priv is a 31-byte seed,RFC 9964 §7.3
+K08,key,py-jwcrypto,reject,reject,True,key,ValueError: An ML-DSA-65 seed is 32 bytes long,,priv is a 31-byte seed,RFC 9964 §7.3
+K08,key,rs-jwtsimple,reject,reject,True,key,Invalid key pair,,priv is a 31-byte seed,RFC 9964 §7.3
+K08,key,node-jose,reject,reject,True,key,DataError: Invalid keyData,,priv is a 31-byte seed,RFC 9964 §7.3
+K09,key,go-jwx,either,reject,True,key,"jws.signError: jws.Sign: failed to build signature: failed to sign payload: mldsa.Sign: AKP key ""pub"" does not match the public key derived from ""priv""",,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K09,key,go-gojose,either,reject,True,key,"*errors.errorString: go-jose/go-jose: invalid ML-DSA key, pub does not match the public key derived from priv",,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K09,key,java-nimbus,either,reject,True,key,IllegalArgumentException: pub does not match the key derived from priv,,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K09,key,py-jwcrypto,either,accept,True,,,signature verifies under seed-derived key,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K09,key,rs-jwtsimple,either,reject,True,key,Invalid key pair,,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K09,key,node-jose,either,reject,True,key,DataError: Invalid keyData,,priv seed and pub belong to different key pairs,RFC 9964 §7.4 (no required behaviour)
+K10,key,go-jwx,reject,reject,True,key,"jws.signError: jws.Sign: failed to build signature: failed to sign payload: mldsa.Sign: AKP key does not contain the ""priv"" field",,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"
+K10,key,go-gojose,reject,reject,True,key,"*errors.errorString: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size",,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"
+K10,key,java-nimbus,reject,reject,True,key,IllegalArgumentException: AKP key without priv,,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"
+K10,key,py-jwcrypto,reject,reject,True,runtime,TypeError: object of type 'NoneType' has no len(),,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"
+K10,key,rs-jwtsimple,reject,reject,True,key,Invalid key pair,,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"
+K10,key,node-jose,reject,reject,True,key,"TypeError: CryptoKey instances must be of type ""private"" for the ML-DSA-65 algorithm",,"private key in a draft-06 ""seed"" member, no priv","RFC 9964 §3, §4"

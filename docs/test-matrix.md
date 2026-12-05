@@ -35,7 +35,7 @@ Every implementation is wrapped by a CLI with the same commands (`keygen`, `sign
 | T0 Known answers | RFC 9964 Appendix A JWK/COSE_Key examples imported and checked by every implementation | conformance yes/no |
 | T1 Key import | each implementation imports the others' public JWK, private JWK (seed) and PEM; RFC 7638 / RFC 9679 thumbprints compared | N×N import matrix |
 | T2 Token interop | each signer writes tokens to a shared vector directory; each verifier checks all of them | N×N×3 verify matrix with failure layer |
-| T3 Negative cases | wrong parameter set, `alg` confusion (ML-DSA ↔ ES256), `alg: none`, truncated / bit-flipped signature, expanded-key `priv`, AKP key without `alg`, pre-RFC `kty: "ML-DSA"`, non-empty context, HashML-DSA, duplicate header member, oversized token, expired `exp` | accept/reject + error taxonomy |
+| T3 Negative cases | 31 cases: wrong parameter set, `alg` confusion (ML-DSA ↔ ES256), `alg: none`, tampered / truncated / extended signature, changed payload, non-empty context, duplicate `alg`, unknown `crit`, non-base64url encoding, embedded attacker `jwk`, empty and 1 MiB payloads; pre-RFC and OKP-style keys, AKP key without `alg`, wrong-length keys (at import and at use), expanded and short private keys, mismatched `pub`/`priv`, draft-06 `seed` member (full list in `driver/run_t3.py`) | accept/reject + error taxonomy |
 | T4 COSE | COSE_Sign1 / CWT across the COSE implementations | smaller interop matrix |
 | T5 Speed (secondary) | median and p95 sign/verify per implementation, warm-up, 30 runs | one table, limitation stated |
 

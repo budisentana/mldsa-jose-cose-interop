@@ -9,6 +9,7 @@ import com.nimbusds.jose.JWSSigner;
 import com.nimbusds.jose.JWSVerifier;
 import com.nimbusds.jose.Payload;
 import com.nimbusds.jose.Requirement;
+import com.nimbusds.jose.crypto.impl.CriticalHeaderParamsDeferral;
 import com.nimbusds.jose.jca.JCAContext;
 import com.nimbusds.jose.jwk.JWK;
 import com.nimbusds.jose.util.Base64URL;
@@ -80,11 +81,15 @@ public final class Cli {
         @Override public JCAContext getJCAContext() { return jca; }
     }
 
-    /** JWS verifier adapter. */
+    /**
+     * JWS verifier adapter. Nimbus leaves "crit" processing to each verifier, so the adapter
+     * uses Nimbus's CriticalHeaderParamsDeferral like the built-in verifiers do.
+     */
     static final class MLDSAJWSVerifier implements JWSVerifier {
         private final MLDSAPublicKeyParameters key;
         private final JWSAlgorithm alg;
         private final JCAContext jca = new JCAContext();
+        private final CriticalHeaderParamsDeferral crit = new CriticalHeaderParamsDeferral();
 
         MLDSAJWSVerifier(MLDSAPublicKeyParameters key, JWSAlgorithm alg) {
             this.key = key;
@@ -94,6 +99,9 @@ public final class Cli {
         @Override public boolean verify(JWSHeader header, byte[] signingInput, Base64URL signature)
                 throws JOSEException {
             if (!alg.equals(header.getAlgorithm())) throw new JOSEException("alg not accepted: " + header.getAlgorithm());
+            if (!crit.headerPasses(header)) {
+                throw new JOSEException("unsupported critical header parameter(s): " + header.getCriticalParams());
+            }
             MLDSASigner v = new MLDSASigner();
             v.init(false, key);
             v.update(signingInput, 0, signingInput.length);

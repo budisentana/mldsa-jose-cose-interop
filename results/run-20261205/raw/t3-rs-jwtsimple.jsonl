@@ -1,0 +1,31 @@
+{"error":null,"id":"C0","ok":true,"value":"{\"iat\":1764892800,\"exp\":4102444800,\"iss\":\"interop-driver\",\"sub\":\"svc-a\",\"aud\":\"svc-b\",\"jti\":\"t3\"}"}
+{"error":"JWT algorithm mismatch","id":"N01","ok":false,"value":null}
+{"error":"Invalid public key","id":"N02","ok":false,"value":null}
+{"error":"JWT algorithm mismatch","id":"N03","ok":false,"value":null}
+{"error":"JWT algorithm mismatch","id":"N04","ok":false,"value":null}
+{"error":"JWT algorithm mismatch","id":"N05","ok":false,"value":null}
+{"error":"Signature tag didn't verify","id":"N06","ok":false,"value":null}
+{"error":"Signature tag didn't verify","id":"N07","ok":false,"value":null}
+{"error":"Signature tag didn't verify","id":"N08","ok":false,"value":null}
+{"error":"Signature tag didn't verify","id":"N09","ok":false,"value":null}
+{"error":"Signature tag didn't verify","id":"N10","ok":false,"value":null}
+{"error":"duplicate field `alg` at line 1 column 36","id":"N11","ok":false,"value":null}
+{"error":"duplicate field `alg` at line 1 column 36","id":"N12","ok":false,"value":null}
+{"error":"Unknown critical extension in token header","id":"N13","ok":false,"value":null}
+{"error":"Invalid input for the given encoding","id":"N14","ok":false,"value":null}
+{"error":"invalid type: map, expected a string at line 1 column 37","id":"N15","ok":false,"value":null}
+{"error":"EOF while parsing a value at line 1 column 0","id":"N16","ok":false,"value":null}
+{"error":"Token is too long","id":"N17","ok":false,"value":null}
+{"error":"Invalid public key","id":"K01","ok":false,"value":null}
+{"error":"Invalid public key","id":"K02","ok":false,"value":null}
+{"error":"Invalid public key","id":"K03","ok":false,"value":null}
+{"error":"Invalid public key","id":"K04","ok":false,"value":null}
+{"error":"Invalid public key","id":"K05","ok":false,"value":null}
+{"error":"Invalid public key","id":"K03v","ok":false,"value":null}
+{"error":"Invalid public key","id":"K04v","ok":false,"value":null}
+{"error":"Invalid public key","id":"K05v","ok":false,"value":null}
+{"error":null,"id":"K06","ok":true,"value":null}
+{"error":"Invalid key pair","id":"K07","ok":false,"value":null}
+{"error":"Invalid key pair","id":"K08","ok":false,"value":null}
+{"error":"Invalid key pair","id":"K09","ok":false,"value":null}
+{"error":"Invalid key pair","id":"K10","ok":false,"value":null}

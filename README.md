@@ -29,10 +29,12 @@ BoringSSL, so `cmake` and a C/C++ compiler are needed.
 ```sh
 ./scripts/build.sh                      # build every harness CLI
 python3 driver/run_t0_t2.py RUN_NAME    # T0 (RFC 9964 examples), T1, T2
+python/.venv/bin/python driver/run_t3.py RUN_NAME   # T3 negative cases
 ```
 
-Results go to `results/RUN_NAME/`: CSV files per test block, `formats.csv`, `env.json`
-and `summary.md`. The harness protocol is described in `docs/cli-protocol.md`; the RFC 9964
+Results go to `results/RUN_NAME/`: CSV files per test block, `formats.csv`, `env.json`,
+`summary.md` and `t3_summary.md`. T3 artifacts are regenerated from fixed seeds and not
+kept in git. The harness protocol is described in `docs/cli-protocol.md`; the RFC 9964
 examples in `vectors/rfc9964/` were extracted with `driver/extract_rfc9964.py`.
 
 ## Quick check
